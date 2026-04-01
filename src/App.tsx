@@ -4,6 +4,7 @@ import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
+import Posts from "@/components/sections/Posts";
 import Footer from "@/components/layout/Footer";
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <Skills />
         <Experience />
         <Projects />
+        <Posts />
       </main>
       <Footer />
     </>

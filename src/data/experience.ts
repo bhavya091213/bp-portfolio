@@ -14,9 +14,17 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    company: "Salesforce",
+    role: "Incoming Software Engineer",
+    period: "Jun 2026 – Present",
+    location: "Seattle, WA",
+    bullets: [],
+    tags: ["Analytics"],
+  },
+  {
     company: "Arka Packaging",
     role: "Software Engineering Intern",
-    period: "Nov 2025 – Present",
+    period: "Nov 2025 – Apr 2026",
     location: "Remote",
     bullets: [
       "Resolved 10+ merchant-reported issues across multiple codebases, strengthening app stability and decreasing recurring support requests",
