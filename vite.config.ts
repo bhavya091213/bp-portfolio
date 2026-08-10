@@ -4,7 +4,7 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  envPrefix: ["VITE_", "GROQ_"],
+  envPrefix: ["VITE_", "GEMINI"],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

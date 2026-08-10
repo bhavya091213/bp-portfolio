@@ -61,6 +61,16 @@ export default function Hero() {
         />
       </div>
 
+      {/* Ambient bloom light sources */}
+      <div
+        className="bloom-blob w-[45vw] h-[45vw] max-w-[700px] max-h-[700px] -top-[10%] -left-[10%]"
+        style={{ background: "radial-gradient(circle, rgba(232,152,94,0.18) 0%, transparent 70%)" }}
+      />
+      <div
+        className="bloom-blob w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] -bottom-[15%] -right-[5%]"
+        style={{ background: "radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%)" }}
+      />
+
       {/* Dark center for text */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -77,10 +87,10 @@ export default function Hero() {
           </span>
         </div>
 
-        <h1 className="hero-anim font-heading text-6xl sm:text-7xl md:text-9xl xl:text-[10rem] 2xl:text-[12rem] font-bold text-white leading-[0.9] mb-4 tracking-tighter">
+        <h1 className="hero-anim font-hero text-7xl sm:text-8xl md:text-[9rem] lg:text-[11rem] xl:text-[13rem] 2xl:text-[16rem] text-white leading-[0.9] mb-4 tracking-tight text-glow-strong">
           BHAVYA
         </h1>
-        <h1 className="hero-anim font-heading text-6xl sm:text-7xl md:text-9xl xl:text-[10rem] 2xl:text-[12rem] font-bold leading-[0.9] mb-8 tracking-tighter text-white/80">
+        <h1 className="hero-anim font-hero text-7xl sm:text-8xl md:text-[9rem] lg:text-[11rem] xl:text-[13rem] 2xl:text-[16rem] leading-[0.9] mb-8 tracking-tight text-white/80 text-glow-strong">
           PATEL
         </h1>
 
@@ -115,6 +125,7 @@ export default function Hero() {
 
           <button
             onClick={togglePlay}
+           
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white backdrop-blur-sm transition-all hover:border-white/60 sm:h-10 sm:w-10"
             aria-label={playing ? "Pause" : "Play"}
           >
@@ -127,6 +138,7 @@ export default function Hero() {
 
           <button
             onClick={toggleMute}
+           
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white backdrop-blur-sm transition-all hover:border-white/60 sm:h-10 sm:w-10"
             aria-label={muted ? "Unmute" : "Mute"}
           >
@@ -139,6 +151,7 @@ export default function Hero() {
 
           <button
             onClick={toggleShuffle}
+           
             className={`flex h-9 w-9 items-center justify-center rounded-full border bg-black/60 text-white backdrop-blur-sm transition-all sm:h-10 sm:w-10 ${
               shuffleEnabled ? "border-white bg-white/15" : "border-white/30 hover:border-white/60"
             }`}
@@ -152,6 +165,8 @@ export default function Hero() {
 
           <button
             onClick={() => setPlaylistOpen((open) => !open)}
+           
+           
             className={`flex h-9 w-9 items-center justify-center rounded-full border bg-black/60 text-white backdrop-blur-sm transition-all sm:h-10 sm:w-10 ${
               playlistOpen ? "border-white bg-white/15" : "border-white/30 hover:border-white/60"
             }`}
@@ -197,6 +212,7 @@ export default function Hero() {
                   return (
                     <button
                       key={track.src}
+                     
                       onClick={() => {
                         selectTrack(index);
                         setPlaylistOpen(false);

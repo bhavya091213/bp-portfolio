@@ -53,7 +53,10 @@ export default function Projects() {
         <div className="absolute inset-0 dot-pattern opacity-[0.03] pointer-events-none" />
 
         {/* Heading — top of pinned area */}
-        <div className="pt-12 md:pt-14 pb-4 section-container relative z-10">
+        <div
+          className="pb-4 section-container relative z-10"
+          style={{ paddingTop: "7rem" }}
+        >
           <SectionHeading title="Projects" subtitle="// scroll to browse" />
         </div>
 

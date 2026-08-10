@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: '13 Misa';
+  src: url('/fonts/13Misa-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Excess V';
+  src: url('/fonts/ExcessV.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-bg: #000000;
   --color-bg-elevated: #0a0a0a;
@@ -22,6 +38,8 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
   --font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-section: '13 Misa', 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-hero: 'Excess V', 'Space Grotesk', 'Inter', system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -38,6 +56,19 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* Subtle film grain over the whole site */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grain 1s steps(4) infinite;
 }
 
 ::selection {
@@ -113,31 +144,39 @@ html {
 /* Bloom glow effects */
 .glow {
   box-shadow:
-    0 0 15px rgba(255,255,255,0.08),
-    0 0 30px rgba(255,255,255,0.04),
-    0 0 60px rgba(255,255,255,0.02);
+    0 0 18px rgba(255,255,255,0.1),
+    0 0 36px rgba(255,255,255,0.05),
+    0 0 72px rgba(255,255,255,0.03);
 }
 
 .glow-strong {
   box-shadow:
-    0 0 20px rgba(255,255,255,0.15),
-    0 0 40px rgba(255,255,255,0.08),
-    0 0 80px rgba(255,255,255,0.04);
+    0 0 25px rgba(255,255,255,0.2),
+    0 0 50px rgba(255,255,255,0.1),
+    0 0 100px rgba(255,255,255,0.05);
 }
 
 .text-glow {
   text-shadow:
-    0 0 10px rgba(255,255,255,0.3),
-    0 0 20px rgba(255,255,255,0.15),
-    0 0 40px rgba(255,255,255,0.08);
+    0 0 12px rgba(255,255,255,0.35),
+    0 0 24px rgba(255,255,255,0.18),
+    0 0 48px rgba(255,255,255,0.1);
 }
 
 .text-glow-strong {
   text-shadow:
-    0 0 15px rgba(255,255,255,0.5),
-    0 0 30px rgba(255,255,255,0.25),
-    0 0 60px rgba(255,255,255,0.12),
-    0 0 100px rgba(255,255,255,0.06);
+    0 0 18px rgba(255,255,255,0.6),
+    0 0 36px rgba(255,255,255,0.3),
+    0 0 72px rgba(255,255,255,0.15),
+    0 0 120px rgba(255,255,255,0.08);
+}
+
+/* Soft ambient light-source blob, for atmospheric bloom accents */
+.bloom-blob {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(80px);
 }
 
 /* Noise texture overlay */

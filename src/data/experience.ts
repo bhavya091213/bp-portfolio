@@ -15,11 +15,16 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: "Salesforce",
-    role: "Incoming Software Engineer",
-    period: "Jun 2026 – Present",
+    role: "Software Engineering Intern",
+    period: "Jun 2026 – Aug 2026",
     location: "Seattle, WA",
-    bullets: [],
-    tags: ["Analytics"],
+    bullets: [
+      "Migrated Web and Desktop data-source header implementations off separate C++ and C# codepaths into a single shared TypeScript + React module, unifying cross-platform maintenance to one codebase",
+      "Engineered agentic coding workflows with Claude Code to trace cross-component dependencies and execute multi-file TypeScript/React refactors across a legacy codebase",
+      "Built a self-verifying, adversarial LLM code-review pipeline with cross-round memory that raised bug-detection recall from 87.5% to 93.8%, and engineered a cost-optimized model cascade cutting inference cost ~4.5x",
+      "Benchmarked 5+ leading LLMs across 7 bug-detection test sets using bootstrap confidence intervals, and expanded Jasmine/Karma unit-test coverage to 95% across the migrated codebase",
+    ],
+    tags: ["Analytics Org", "TypeScript", "React", "C++", "C#", "Claude Code"],
   },
   {
     company: "Arka Packaging",

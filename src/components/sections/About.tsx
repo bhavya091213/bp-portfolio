@@ -58,21 +58,27 @@ export default function About() {
                 {" "}<strong className="text-white">3.7 GPA</strong> on the Dean's List.
               </p>
               <p>
-                I worked at <strong className="text-white">Arka (YC W15, formerly Pakible)</strong>, where I led the development
-                of <strong className="text-white">Arbiter</strong> — a Department of War-facing Cargo Optimization suite that
+                This past summer, I interned as a <strong className="text-white">Software Engineering Intern at Salesforce</strong>
+                {" "}in Seattle, WA on the Analytics org, where I migrated legacy C++ and C# UI code into a shared
+                {" "}<strong className="text-white">TypeScript + React</strong> module and used <strong className="text-white">Claude Code</strong> to
+                run agentic multi-file refactors across a legacy codebase.
+              </p>
+              <p>
+                Before that, I worked at <strong className="text-white">Arka (YC W15, formerly Pakible)</strong>, where I led the development
+                of <strong className="text-white">Arbiter</strong>, a Department of War-facing Cargo Optimization suite that
                 {" "}<strong className="text-white">secured contracts with INDOPACOM and MSC</strong>, projected to save over
                 {" "}<strong className="text-white">$500K annually</strong>. I bring full stack, DevOps, and Agentic AI
                 experience to every team I join.
               </p>
               <p>
                 I'm a <strong className="text-white">RU-IEEE Hackathon ML/AI Winner</strong> and deeply fluent in AI
-                tooling — <strong className="text-white">Claude, Codex, and AWS Bedrock</strong> are part of my daily
+                tooling: <strong className="text-white">Claude, Codex, and AWS Bedrock</strong> are part of my daily
                 workflow. AWS certified (Cloud Practitioner Foundational &amp; Essentials). I thrive in fast-moving
                 environments where I can learn, build, and ship.
               </p>
               <p>
                 Currently looking for opportunities to <strong className="text-white">build full stack applications with agentic AI
-                integrations</strong>. My focus is on <strong className="text-white">AI engineering</strong> — making AI an
+                integrations</strong>. My focus is on <strong className="text-white">AI engineering</strong>, making AI an
                 integral, seamless part of how we live and work. I want to be where the future is being built.
               </p>
             </div>
