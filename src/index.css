@@ -190,6 +190,106 @@ html {
   opacity: 0.4;
 }
 
+/* Experience card: brand-colour edge glow.
+   Layers the same shape as the card, filled with the company's colours and
+   blurred, so a soft halo hugs the card's edges (the recipe from the button
+   glow on hound.page). Two gradients with the colours in different places
+   cross-fade, and a brighter patch wanders around the edge, so the glow drifts
+   slowly. Only opacity and transform animate, which keeps it off the main thread. */
+.exp-aura {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.group:hover > .exp-aura {
+  opacity: 0.7;
+}
+
+.exp-aura span {
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  filter: blur(12px);
+  will-change: transform, opacity;
+  animation-delay: var(--aura-delay, 0s);
+}
+
+.exp-aura span:nth-child(1) {
+  background: linear-gradient(120deg, var(--aura-a), var(--aura-b) 55%, var(--aura-c));
+  animation: aura-breathe-a 9s ease-in-out infinite alternate;
+  animation-delay: var(--aura-delay, 0s);
+}
+
+.exp-aura span:nth-child(2) {
+  background: linear-gradient(250deg, var(--aura-b), var(--aura-c) 45%, var(--aura-a));
+  animation: aura-breathe-b 13s ease-in-out infinite alternate;
+  animation-delay: var(--aura-delay, 0s);
+}
+
+.exp-aura span:nth-child(3) {
+  background: radial-gradient(ellipse 18% 18% at 50% 50%, var(--aura-a), transparent);
+  filter: blur(16px);
+  animation: aura-wander 26s ease-in-out infinite;
+  animation-delay: var(--aura-delay, 0s);
+}
+
+@keyframes aura-breathe-a {
+  from { opacity: 0.85; transform: translate3d(-3px, -2px, 0) scale(1); }
+  to { opacity: 0.3; transform: translate3d(4px, 3px, 0) scale(1.012); }
+}
+
+@keyframes aura-breathe-b {
+  from { opacity: 0.25; transform: translate3d(3px, -3px, 0) scale(1.01); }
+  to { opacity: 0.85; transform: translate3d(-4px, 2px, 0) scale(1); }
+}
+
+@keyframes aura-wander {
+  0% { transform: translate3d(-38%, -36%, 0); opacity: 0.6; }
+  22% { transform: translate3d(34%, -39%, 0); opacity: 0.35; }
+  47% { transform: translate3d(39%, 30%, 0); opacity: 0.7; }
+  71% { transform: translate3d(-30%, 39%, 0); opacity: 0.35; }
+  100% { transform: translate3d(-38%, -36%, 0); opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-aura span {
+    animation: none;
+  }
+
+  .exp-aura span:nth-child(2) {
+    opacity: 0.5;
+  }
+
+  .exp-aura span:nth-child(3) {
+    display: none;
+  }
+}
+
+/* Experience card: large logo silhouette in the top-right corner.
+   The radial mask keeps it solid in the corner and fades it to nothing
+   by the time it sits behind the card's text. */
+.exp-watermark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 84%;
+  height: 11.5rem;
+  padding: 1.5rem 1.5rem 0 0;
+  pointer-events: none;
+  opacity: 0.11;
+  transition: opacity 0.5s ease;
+  -webkit-mask-image: radial-gradient(ellipse 125% 130% at 100% 0%, #000 30%, transparent 86%);
+  mask-image: radial-gradient(ellipse 125% 130% at 100% 0%, #000 30%, transparent 86%);
+}
+
+.group:hover .exp-watermark {
+  opacity: 0.2;
+}
+
 /* Section container utility */
 .section-container {
   max-width: 1200px;

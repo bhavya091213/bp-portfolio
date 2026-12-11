@@ -18,7 +18,7 @@ export default function Footer() {
           Get in touch<span className="text-accent-dim">.</span>
         </h2>
         <p className="text-text-muted font-mono text-sm xl:text-base mb-8 max-w-md mx-auto">
-          Always open to new opportunities, collaborations, and interesting conversations about AI & tech.
+          Always open to collaborations and interesting conversations about AI & tech.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-6 mb-12">

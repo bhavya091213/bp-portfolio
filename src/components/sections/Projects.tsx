@@ -63,19 +63,19 @@ export default function Projects() {
         {/* Horizontal track */}
         <div
           ref={trackRef}
-          className="flex items-start gap-4 md:gap-5 px-6 md:px-12 xl:px-16 will-change-transform absolute top-[26%] md:top-[24%]"
+          className="flex items-start gap-4 md:gap-5 px-6 md:px-12 xl:px-16 will-change-transform absolute top-[26%] md:top-[max(24%,14.5rem)]"
         >
           {projects.map((project) => (
             <div
               key={project.title}
-              className="group relative bg-bg-card border border-border rounded-xl overflow-hidden hover:border-white/20 transition-all duration-500 hover:glow shrink-0 w-[80vw] sm:w-[60vw] md:w-[420px] lg:w-[440px] xl:w-[480px] h-[55vh] md:h-[58vh] flex flex-col"
+              className="group relative bg-bg-card border border-border rounded-xl overflow-hidden hover:border-white/20 transition-all duration-500 hover:glow shrink-0 w-[80vw] sm:w-[60vw] md:w-[420px] lg:w-[440px] xl:w-[480px] h-[68vh] md:h-[clamp(26rem,64vh,36rem)] flex flex-col"
             >
               {/* Project image — compact */}
               {project.image && (
-                <div className="h-32 md:h-36 overflow-hidden border-b border-border shrink-0">
+                <div className="h-24 md:h-32 overflow-hidden border-b border-border shrink-0">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={project.imageAlt ?? project.title}
                     className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                     loading="lazy"
                   />

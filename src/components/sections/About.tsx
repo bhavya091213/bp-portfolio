@@ -58,8 +58,15 @@ export default function About() {
                 {" "}<strong className="text-white">3.7 GPA</strong> on the Dean's List.
               </p>
               <p>
-                This past summer, I interned as a <strong className="text-white">Software Engineering Intern at Salesforce</strong>
-                {" "}in Seattle, WA on the Analytics org, where I migrated legacy C++ and C# UI code into a shared
+                Right now I'm an <strong className="text-white">AI Engineering Intern at Prophet</strong> in New York,
+                building <strong className="text-white">Copilot agents and LLM-integrated applications</strong> for brand and
+                marketing clients. I pair decision models with LLMs instead of sending everything to an LLM, and back it
+                with <strong className="text-white">gold sets, model benchmarks, and Claude-driven Playwright regression suites</strong> in CI.
+              </p>
+              <p>
+                In February 2027 I'm joining <strong className="text-white">Salesforce full-time as an Associate Member of
+                Technical Staff (AMTS)</strong>. I interned there in Summer 2026 on the Analytics org in Seattle, WA, where I
+                migrated legacy C++ and C# UI code into a shared
                 {" "}<strong className="text-white">TypeScript + React</strong> module and used <strong className="text-white">Claude Code</strong> to
                 run agentic multi-file refactors across a legacy codebase.
               </p>
@@ -77,8 +84,8 @@ export default function About() {
                 environments where I can learn, build, and ship.
               </p>
               <p>
-                Currently looking for opportunities to <strong className="text-white">build full stack applications with agentic AI
-                integrations</strong>. My focus is on <strong className="text-white">AI engineering</strong>, making AI an
+                On the side I build <strong className="text-white">local-first AI tools</strong>: live Gujarati captioning,
+                voice cloning, and computer vision for volleyball. My focus is on <strong className="text-white">AI engineering</strong>, making AI an
                 integral, seamless part of how we live and work. I want to be where the future is being built.
               </p>
             </div>

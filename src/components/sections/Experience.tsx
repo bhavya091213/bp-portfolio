@@ -1,12 +1,49 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { experiences } from "@/data/experience";
+import { experiences, type BrandColors } from "@/data/experience";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TechTag from "@/components/ui/TechTag";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/** Seconds each card's glow animation is offset by, so neighbouring cards never drift in step. */
+const AURA_STAGGER_SECONDS = 3.7;
+
+/** Exposes a company's palette (and a per-card animation offset) to the `.exp-aura` styles. */
+function auraStyle([a, b, c]: BrandColors, index: number): CSSProperties {
+  return {
+    "--aura-a": a,
+    "--aura-b": b,
+    "--aura-c": c,
+    "--aura-delay": `${-index * AURA_STAGGER_SECONDS}s`,
+  } as CSSProperties;
+}
+
+/** "Uncork Digital" -> "UD". Used as the watermark when a company has no logo file. */
+function companyInitials(company: string): string {
+  return company
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
+
+/** CSS mask that turns a logo file into a silhouette, pinned to the top-right of the watermark box. */
+function logoMaskStyle(logoUrl: string): CSSProperties {
+  const image = `url("${logoUrl}")`;
+  return {
+    maskImage: image,
+    WebkitMaskImage: image,
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+    maskPosition: "right top",
+    WebkitMaskPosition: "right top",
+    maskSize: "contain",
+    WebkitMaskSize: "contain",
+  };
+}
 
 export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -32,7 +69,7 @@ export default function Experience() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative py-24 md:py-32 xl:py-40"
+      className="relative py-24 md:py-32 xl:py-40 overflow-x-clip"
     >
       {/* Bloom divider top */}
       <div className="absolute top-0 left-0 right-0 bloom-divider" />
@@ -46,7 +83,7 @@ export default function Experience() {
 
           <div className="space-y-12 md:space-y-20 xl:space-y-24">
             {experiences.map((exp, i) => (
-              <div key={exp.company} className="exp-card relative">
+              <div key={`${exp.company}-${exp.period}`} className="exp-card relative">
                 {/* Timeline dot with glow */}
                 <div className="absolute left-0 md:left-1/2 w-3 h-3 bg-white rounded-full -translate-x-[5px] md:-translate-x-1.5 mt-2 z-10 ring-4 ring-bg" style={{ boxShadow: "0 0 12px rgba(255,255,255,0.3)" }} />
 
@@ -57,7 +94,28 @@ export default function Experience() {
                       : "md:ml-auto pl-8 md:pl-0"
                   }`}
                 >
-                  <div className="bg-bg-card border border-border rounded-lg p-6 xl:p-8 hover:border-accent-muted transition-all duration-300 hover:glow group noise-overlay relative overflow-hidden">
+                  <div className="group relative">
+                  {/* Brand-colour glow hugging the card's edges, drifting slowly */}
+                  {exp.brandColors && (
+                    <div aria-hidden="true" className="exp-aura" style={auraStyle(exp.brandColors, i)}>
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  )}
+
+                  <div className="bg-bg-card border border-border rounded-lg p-6 xl:p-8 hover:border-accent-muted transition-colors duration-300 noise-overlay relative overflow-hidden">
+                    {/* Large logo silhouette that fades out where it passes behind the text */}
+                    <div aria-hidden="true" className="exp-watermark">
+                      {exp.logo ? (
+                        <div className="h-full w-full bg-white" style={logoMaskStyle(exp.logo)} />
+                      ) : (
+                        <span className="block text-right font-heading font-bold text-[9rem] leading-[0.8] tracking-tight text-white select-none">
+                          {companyInitials(exp.company)}
+                        </span>
+                      )}
+                    </div>
+
                     <div className="relative z-10">
                       {/* Header */}
                       <div className="mb-4">
@@ -65,15 +123,15 @@ export default function Experience() {
                           <h3 className="font-heading text-xl xl:text-2xl font-bold text-text-heading">
                             {exp.company}
                           </h3>
-                          {exp.company === "Arka Packaging" && (
+                          {exp.badge && (
                             <span className="text-[10px] font-mono px-2 py-0.5 bg-white/5 text-accent-dim border border-accent-muted rounded-full">
-                              YCombinator Alumni
+                              {exp.badge}
                             </span>
                           )}
                         </div>
                         <p className="text-text-bright text-sm xl:text-base">{exp.role}</p>
                         <p className="font-mono text-xs text-accent-dim mt-1">
-                          {exp.period} · {exp.location}
+                          {[exp.period, exp.location].filter(Boolean).join(" · ")}
                         </p>
                       </div>
 
@@ -97,7 +155,7 @@ export default function Experience() {
                         ))}
                       </div>
 
-                      {/* Arka Highlight */}
+                      {/* Highlight (link + metrics) */}
                       {exp.highlight && (
                         <div className="mt-6 pt-6 border-t border-border">
                           <a
@@ -125,6 +183,7 @@ export default function Experience() {
                         </div>
                       )}
                     </div>
+                  </div>
                   </div>
                 </div>
               </div>
